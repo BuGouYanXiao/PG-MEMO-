@@ -1,0 +1,60 @@
+﻿<Window x:Class="PG_MEMO.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PG_MEMO"
+        mc:Ignorable="d"
+        Title="付箋" Height="450" Width="638" Icon="/Images/ei-sticky.png">
+    <Grid>
+        <TabControl RenderTransformOrigin="0.5,0.5">
+            <TabControl.Background>
+                <ImageBrush ImageSource="/Images/8d1e9c3f7091b424784e81b781501ea5.jpg"/>
+            </TabControl.Background>
+            <TabItem Header="List" Margin="-2,-2,-50,0" FontSize="14" FontFamily="Microsoft Sans Serif" BorderBrush="White">
+                <TabItem.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FFEE7474"/>
+                        <GradientStop Color="White" Offset="1"/>
+                    </LinearGradientBrush>
+                </TabItem.Background>
+                <DataGrid x:Name="DataGridList"  Margin="0,0,1,0" d:ItemsSource="{d:SampleData ItemCount=5}" Foreground="Black" 
+                          BorderBrush="White" AutoGenerateColumns="False" IsReadOnly="False" CanUserAddRows="False"
+                          CellEditEnding="DataGridEdit_CellEditEnding" PreviewKeyDown="DataGridList_PreviewKeyDown"
+                          CanUserDeleteRows=" True" >
+                    <DataGrid.Background>
+                        <ImageBrush ImageSource="/Images/8d1e9c3f7091b424784e81b781501ea5.jpg"/>
+                    </DataGrid.Background>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="時間"  Width="120" Binding="{Binding MemoDate,StringFormat=\{0:yyyy/MM/dd HH:mm:ss\}}" SortMemberPath="now" SortDirection="Ascending"/>
+                        <DataGridTextColumn Header="概要" Binding="{Binding MemoInfo}" MaxWidth ="480" >
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextWrapping" Value="Wrap"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </TabItem>
+            <TabItem Header="新規付箋" Margin="50,-2,-100,0" FontSize="14" FontFamily="Microsoft Sans Serif" BorderBrush="White">
+                <TabItem.Background>
+                    <LinearGradientBrush EndPoint="0,1">
+                        <GradientStop Color="#FFF0F0F0" Offset="1"/>
+                        <GradientStop Color="#FFEE7474" Offset="0"/>
+                    </LinearGradientBrush>
+                </TabItem.Background>
+                <Grid Background="#FFF7DEDE" Margin="101,0,0,0">
+                    <TextBox x:Name="TextBox" TextWrapping="Wrap" Text="" AcceptsReturn="True" Margin="26,24,25,10"  />
+                    <Button x:Name="ClearButton" Content="Clear" HorizontalAlignment="Left" Height="22" Margin="258,2,0,0" VerticalAlignment="Top" Width="82" Click="ClearButton_Click" BorderBrush="White"/>
+                    <Button x:Name="SaveButton" Content="保存" HorizontalAlignment="Left" Height="22" Margin="350,2,0,0" VerticalAlignment="Top" Width="85" Click="SaveButton_Click" BorderBrush="White"/>
+
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <Button x:Name="But_Top" Content="TOPに保持" HorizontalAlignment="Left" Height="22" Margin="225,0,0,0" VerticalAlignment="Top" Width="100" Click="TopButton_Click" FontSize="14" FontFamily="Microsoft Sans Serif" BorderBrush="White"/>
+
+    </Grid>
+</Window>
